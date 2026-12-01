@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Command Center — {{ brand.name }}{% endblock %}
+{% block breadcrumb %}01 // COMMAND CENTER{% endblock %}
+
+{% block content %}
+<div class="nex-container">
+  <header class="nex-page-header">
+    <div>
+      <div class="eyebrow">01 // COMMAND CENTER</div>
+      <h1 class="nex-page-title">Operational Overview</h1>
+      <p class="nex-page-lead">
+        {{ brand.name }} ({{ brand.short_name }}) — Network Intelligence &amp; Vulnerability Assessment Software.
+      </p>
+    </div>
+    <div class="nex-btn-group">
+      <a class="nex-btn nex-btn--primary" href="{{ url_for('assessments.new_assessment') }}">New Assessment</a>
+      {% if total_scans > 0 %}
+      <a class="nex-btn nex-btn--secondary" href="{{ url_for('assessments.assessment_archive') }}">View Archive</a>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if total_scans == 0 %}
+  <section class="nex-grid-asymmetric" aria-label="Command Center Empty State">
+    <div class="nex-state-panel">
+      <div class="eyebrow">EMPTY STATE // NO ASSESSMENTS RECORDED</div>
+      <h2 style="margin-top: var(--space-3);">No assessments have been performed yet.</h2>
+      <p>
+        NEXSHIELD only displays verified results from completed network and web assessments.
+        Start your first authorized assessment against <span class="mono">localhost</span> or a
+        private lab target to inspect exposed TCP services and evidence-backed findings.
+      </p>
+      <div class="nex-btn-group" style="margin-top: var(--space-6);">
+        <a class="nex-btn nex-btn--primary" href="{{ url_for('assessments.new_assessment') }}">Start First Assessment</a>
+        <a class="nex-btn nex-btn--secondary" href="{{ url_for('main.configuration') }}">Review Target Policy</a>
+      </div>
+    </div>
+
+    <aside class="nex-surface" aria-label="Engine Status">
+      <div class="eyebrow">SYSTEM CAPABILITIES</div>
+      <h3 style="margin-top: var(--space-2); margin-bottom: var(--space-4);">Engine Readiness</h3>
+      <ul class="nex-spec-list">
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Core TCP Scanner</span>
+          <span class="nex-badge nex-badge--clear">ACTIVE</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Vulnerability Intelligence</span>
+          <span class="nex-badge nex-badge--clear">ACTIVE</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Advisory Catalog</span>
+          <span class="nex-badge nex-badge--neutral">{{ advisory_count }} {{ 'RECORD' if advisory_count == 1 else 'RECORDS' }}</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Session Storage</span>
+          <span class="nex-spec-value">In-Memory (max {{ max_history }})</span>
+        </li>
+      </ul>
+    </aside>
+  </section>
+  {% else %}
+  <section class="nex-telemetry-strip" aria-label="Recorded Assessment Summary">
+    <div class="nex-telemetry-cell">
+      <div class="eyebrow">RECORDED SCANS</div>
+      <div class="nex-telemetry-value">{{ total_scans }}</div>
+    </div>
+    <div class="nex-telemetry-cell">
+      <div class="eyebrow">ANALYZED SCANS</div>
+      <div class="nex-telemetry-value">{{ analyzed_count }}</div>
+    </div>
+    <div class="nex-telemetry-cell">
+      <div class="eyebrow">CRITICAL / HIGH FINDINGS</div>
+      <div class="nex-telemetry-value">{{ severity_totals['Critical'] + severity_totals['High'] }}</div>
+    </div>
+    <div class="nex-telemetry-cell">
+      <div class="eyebrow">ADVISORY RECORDS</div>
+      <div class="nex-telemetry-value">{{ advisory_count }}</div>
+    </div>
+  </section>
+
+  <section class="nex-grid-asymmetric">
+    <div class="nex-surface">
+      <div class="eyebrow">RECENT ASSESSMENTS</div>
+      <h2 style="margin-top: var(--space-2); margin-bottom: var(--space-4);">Stored Session Runs</h2>
+      <div class="nex-table-wrap">
+        <table class="nex-table">
+          <thead>
+            <tr>
+              <th>Target</th>
+              <th>Status</th>
+              <th>Open / Checked</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in recent_assessments %}
+            <tr>
+              <td>
+                <div class="mono">{{ item.scan.target }}</div>
+                <div class="eyebrow">{{ item.scan.scan_id }}</div>
+              </td>
+              <td>
+                <span class="nex-badge {% if item.scan.status == 'completed' %}nex-badge--clear{% elif item.scan.status == 'timed_out' %}nex-badge--high{% else %}nex-badge--neutral{% endif %}">
+                  {{ item.scan.status | upper }}
+                </span>
+              </td>
+              <td class="mono">{{ item.scan.open_count }} / {{ item.scan.total_ports_checked }}</td>
+              <td>
+                <a class="nex-btn nex-btn--secondary nex-btn--sm" href="{{ url_for('assessments.live_scan', scan_id=item.scan.scan_id) }}">Inspect</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <aside class="nex-surface">
+      <div class="eyebrow">PRIORITY FINDINGS</div>
+      <h2 style="margin-top: var(--space-2); margin-bottom: var(--space-4);">Critical, High &amp; Medium</h2>
+      {% if priority_findings %}
+      <ul class="nex-spec-list">
+        {% for f in priority_findings %}
+        <li class="nex-spec-row">
+          <div>
+            <div>{{ f.title }}</div>
+            <div class="eyebrow">{{ f.affected_ip }}:{{ f.affected_port }} · {{ f.verification_status }}</div>
+          </div>
+          <span class="nex-badge {% if f.severity == 'Critical' %}nex-badge--critical{% elif f.severity == 'High' %}nex-badge--high{% else %}nex-badge--medium{% endif %}">
+            {{ f.severity | upper }}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+      <div style="margin-top: var(--space-4);">
+        <a class="nex-btn nex-btn--secondary nex-btn--sm" href="{{ url_for('assessments.exposure_registry') }}">Open Exposure Registry</a>
+      </div>
+      {% else %}
+      <p style="margin-bottom: 0;">No Critical, High, or Medium findings recorded in analyzed scans.</p>
+      {% endif %}
+    </aside>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}New Assessment — {{ brand.name }}{% endblock %}
+{% block breadcrumb %}02 // NEW ASSESSMENT{% endblock %}
+
+{% block content %}
+<div class="nex-container">
+  <header class="nex-page-header">
+    <div>
+      <div class="eyebrow">02 // NEW ASSESSMENT</div>
+      <h1 class="nex-page-title">Target Scope &amp; Discovery</h1>
+      <p class="nex-page-lead">Validate an authorized target and execute a bounded synchronous TCP surface scan.</p>
+    </div>
+  </header>
+
+  <section class="nex-grid-asymmetric">
+    <form
+      class="nex-surface"
+      id="nex-scan-form"
+      data-validate-url="{{ url_for('assessments.api_validate_target') }}"
+      data-scan-url="{{ url_for('assessments.api_create_scan') }}"
+      novalidate
+    >
+      <div class="eyebrow">AUTHORIZED TARGETS ONLY</div>
+      <h2 style="margin-top: var(--space-2); margin-bottom: var(--space-5);">Assessment Configuration</h2>
+
+      <div class="nex-field">
+        <label class="nex-label" for="scan-target">Target Hostname or IP Address</label>
+        <input
+          class="nex-input"
+          id="scan-target"
+          name="target"
+          type="text"
+          placeholder="127.0.0.1, ::1, or localhost"
+          autocomplete="off"
+          required
+        />
+        <div class="nex-help">
+          Permitted: localhost, 127.0.0.1, ::1, RFC 1918 (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16), and ULA (fc00::/7).
+        </div>
+      </div>
+
+      <div class="nex-field">
+        <label class="nex-label" for="scan-ports">TCP Ports (optional, max {{ max_ports }})</label>
+        <input
+          class="nex-input"
+          id="scan-ports"
+          name="ports"
+          type="text"
+          placeholder="{{ default_ports }}"
+          autocomplete="off"
+        />
+        <div class="nex-help">
+          Accepts single ports, comma-separated lists, or bounded ranges (e.g., 22,80,8000-8005). Leave blank for default common ports.
+        </div>
+      </div>
+
+      <label class="nex-checkbox-row" for="scan-auth-confirm">
+        <input type="checkbox" id="scan-auth-confirm" required />
+        <span>I confirm this target is localhost or a private lab system I am explicitly authorized to assess.</span>
+      </label>
+
+      <div class="nex-btn-group">
+        <button type="button" class="nex-btn nex-btn--secondary" id="nex-validate-btn">
+          Validate Target
+        </button>
+        <button type="submit" class="nex-btn nex-btn--primary" id="nex-scan-submit">
+          Run Controlled Scan
+        </button>
+      </div>
+
+      <div id="nex-scan-feedback" role="status" aria-live="polite" style="margin-top: var(--space-6);"></div>
+    </form>
+
+    <aside class="nex-surface">
+      <div class="eyebrow">EXECUTION BOUNDS</div>
+      <h3 style="margin-top: var(--space-2); margin-bottom: var(--space-4);">Safety &amp; Runtime Limits</h3>
+      <ul class="nex-spec-list">
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Execution Model</span>
+          <span class="nex-spec-value">Synchronous (bounded)</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Max Ports Per Scan</span>
+          <span class="nex-spec-value">{{ max_ports }}</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Public Internet Targets</span>
+          <span class="nex-badge nex-badge--critical">BLOCKED</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Persistence</span>
+          <span class="nex-spec-value">In-memory only</span>
+        </li>
+      </ul>
+      <hr class="nex-divider" />
+      <p style="margin-bottom: 0; font-size: var(--text-sm);">
+        An <span class="mono">open</span> port indicates a reachable TCP listener only; it does not
+        automatically indicate a vulnerability.
+      </p>
+    </aside>
+  </section>
+</div>
+{% endblock %}

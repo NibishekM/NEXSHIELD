@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Live Scan — {{ brand.name }}{% endblock %}
+{% block breadcrumb %}03 // LIVE SCAN{% endblock %}
+
+{% block content %}
+<div class="nex-container">
+  <header class="nex-page-header">
+    <div>
+      <div class="eyebrow">03 // LIVE SCAN</div>
+      <h1 class="nex-page-title">Scan Execution &amp; Telemetry</h1>
+      <p class="nex-page-lead">Actual port states, protocol identification, and sanitized banners from stored scan execution.</p>
+    </div>
+    <div class="nex-btn-group">
+      <a class="nex-btn nex-btn--primary" href="{{ url_for('assessments.new_assessment') }}">New Assessment</a>
+      {% if scan and scan.status != 'failed' %}
+      <button type="button" class="nex-btn nex-btn--secondary" data-analyze-scan="{{ scan.scan_id }}">
+        {% if analysis %}Re-Analyze Findings{% else %}Analyze Findings{% endif %}
+      </button>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if scan_missing %}
+  <div class="nex-alert nex-alert--error">
+    Scan ID <span class="mono">{{ requested_scan_id }}</span> was not found in session memory.
+  </div>
+  {% endif %}
+
+  {% if not scan %}
+  <div class="nex-state-panel">
+    <div class="eyebrow">IDLE // NO SCAN SELECTED</div>
+    <h2 style="margin-top: var(--space-3);">No scan has been executed in this session.</h2>
+    <p>Start a controlled assessment to inspect port states, confirmed services, and sanitized protocol banners.</p>
+    <a class="nex-btn nex-btn--primary" href="{{ url_for('assessments.new_assessment') }}">Configure Assessment</a>
+  </div>
+  {% else %}
+  {% if scan.status in ['timed_out', 'cancelled'] %}
+  <div class="nex-alert nex-alert--warning">
+    <strong>Partial Scan Coverage ({{ scan.status | upper }}):</strong>
+    {{ scan.error_summary or 'Scan did not complete all requested ports; results shown reflect checked ports only.' }}
+  </div>
+  {% endif %}
+
+  <section class="nex-telemetry-strip">
+    <div class="nex-telemetry-cell">
+      <div class="eyebrow">TARGET / SCANNED IP</div>
+      <div class="nex-telemetry-value mono" style="font-size: var(--text-lg);">{{ scan.target }}</div>
+      <div class="eyebrow" style="margin-top: var(--space-1);">{{ scan.scanned_address }}</div>
+    </div>
+    <div class="nex-telemetry-cell">
+      <div class="eyebrow">STATUS</div>
+      <div style="margin-top: var(--space-2);">
+        <span class="nex-badge {% if scan.status == 'completed' %}nex-badge--clear{% elif scan.status == 'timed_out' %}nex-badge--high{% else %}nex-badge--neutral{% endif %}">
+          {{ scan.status | upper }}
+        </span>
+      </div>
+    </div>
+    <div class="nex-telemetry-cell">
+      <div class="eyebrow">OPEN / CHECKED</div>
+      <div class="nex-telemetry-value">{{ scan.open_count }} / {{ scan.total_ports_checked }}</div>
+    </div>
+    <div class="nex-telemetry-cell">
+      <div class="eyebrow">DURATION</div>
+      <div class="nex-telemetry-value">{{ scan.duration_ms }} ms</div>
+    </div>
+  </section>
+
+  <section class="nex-surface">
+    <div class="eyebrow">PORT RESULTS // SCAN {{ scan.scan_id }}</div>
+    <h2 style="margin-top: var(--space-2); margin-bottom: var(--space-4);">Observed Port States</h2>
+    <div class="nex-table-wrap">
+      <table class="nex-table">
+        <thead>
+          <tr>
+            <th>Port</th>
+            <th>State</th>
+            <th>Service</th>
+            <th>Sanitized Banner</th>
+            <th>Evidence</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for pr in scan.port_results %}
+          <tr>
+            <td class="mono">{{ pr.port }}/{{ pr.protocol }}</td>
+            <td>
+              <span class="nex-badge {% if pr.state == 'open' %}nex-badge--clear{% elif pr.state == 'closed' %}nex-badge--neutral{% elif pr.state == 'filtered_or_unreachable' %}nex-badge--high{% else %}nex-badge--critical{% endif %}">
+                {{ pr.state }}
+              </span>
+            </td>
+            <td class="mono">{{ pr.service }}</td>
+            <td class="nex-evidence-cell">{{ pr.banner or '—' }}</td>
+            <td class="nex-evidence-cell">{{ pr.evidence }}</td>
+            <td class="mono">{{ pr.duration_ms }} ms</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

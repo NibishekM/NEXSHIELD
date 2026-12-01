@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" width="280" height="56" fill="none" role="img" aria-labelledby="nexshield-wordmark-title">
+  <title id="nexshield-wordmark-title">NEXSHIELD Wordmark</title>
+  <style>
+    .wordmark-primary { fill: #111713; }
+    .wordmark-accent { fill: #1B241D; }
+    .wordmark-sub { fill: #849084; }
+    @media (prefers-color-scheme: dark) {
+      .wordmark-primary { fill: #F3F5EF; }
+      .wordmark-accent { fill: #C7F36B; }
+      .wordmark-sub { fill: #849084; }
+    }
+  </style>
+  <text x="8" y="34" font-family="'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" letter-spacing="0.14em">
+    <tspan class="wordmark-accent">NEX</tspan><tspan class="wordmark-primary">SHIELD</tspan>
+  </text>
+  <text x="9" y="48" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="500" letter-spacing="0.22em" class="wordmark-sub">SEE BEYOND THE SURFACE</text>
+</svg>

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Port Intelligence — {{ brand.name }}{% endblock %}
+{% block breadcrumb %}04 // PORT INTELLIGENCE{% endblock %}
+
+{% block content %}
+<div class="nex-container">
+  <header class="nex-page-header">
+    <div>
+      <div class="eyebrow">04 // PORT INTELLIGENCE</div>
+      <h1 class="nex-page-title">Exposed Services &amp; Evidence</h1>
+      <p class="nex-page-lead">Observed TCP ports, protocol evidence, and sanitized banners. Unknown services are never guessed.</p>
+    </div>
+    <div>
+      <a class="nex-btn nex-btn--primary" href="{{ url_for('assessments.new_assessment') }}">New Assessment</a>
+    </div>
+  </header>
+
+  {% if not port_rows %}
+  <div class="nex-state-panel">
+    <div class="eyebrow">EMPTY REGISTRY // NO PORT DATA</div>
+    <h2 style="margin-top: var(--space-3);">No port results recorded yet.</h2>
+    <p>Run an authorized target scan to populate Port Intelligence with real TCP probe evidence.</p>
+    <a class="nex-btn nex-btn--primary" href="{{ url_for('assessments.new_assessment') }}">Run Assessment</a>
+  </div>
+  {% else %}
+  <div class="nex-filter-bar">
+    <div>
+      <label class="nex-label" for="port-search">Search Port, Service, or Banner</label>
+      <input class="nex-input" id="port-search" type="search" placeholder="e.g. 22, ssh, http..." />
+    </div>
+    <div>
+      <label class="nex-label" for="port-state-filter">Port State</label>
+      <select class="nex-select" id="port-state-filter">
+        <option value="all">All States</option>
+        <option value="open">open</option>
+        <option value="closed">closed</option>
+        <option value="filtered_or_unreachable">filtered_or_unreachable</option>
+        <option value="error">error</option>
+      </select>
+    </div>
+    <div>
+      <label class="nex-label" for="port-service-filter">Service</label>
+      <select class="nex-select" id="port-service-filter">
+        <option value="all">All Services</option>
+        <option value="http">http</option>
+        <option value="ssh">ssh</option>
+        <option value="ftp">ftp</option>
+        <option value="smtp">smtp</option>
+        <option value="mysql">mysql</option>
+        <option value="redis">redis</option>
+        <option value="unknown">unknown</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="nex-table-wrap">
+    <table class="nex-table" id="nex-ports-table">
+      <thead>
+        <tr>
+          <th>Port</th>
+          <th>State</th>
+          <th>Detected Service</th>
+          <th>Scanned Address</th>
+          <th>Scan Ref</th>
+          <th>Evidence &amp; Banner</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in port_rows %}
+        <tr
+          data-state="{{ row.port.state }}"
+          data-service="{{ row.port.service }}"
+          data-search="{{ row.port.port }} {{ row.port.service }} {{ row.port.banner or '' }} {{ row.scan.scanned_address }}"
+        >
+          <td class="mono">{{ row.port.port }}/{{ row.port.protocol }}</td>
+          <td>
+            <span class="nex-badge {% if row.port.state == 'open' %}nex-badge--clear{% elif row.port.state == 'closed' %}nex-badge--neutral{% elif row.port.state == 'filtered_or_unreachable' %}nex-badge--high{% else %}nex-badge--critical{% endif %}">
+              {{ row.port.state }}
+            </span>
+          </td>
+          <td class="mono">{{ row.port.service }}</td>
+          <td class="mono">{{ row.scan.scanned_address }}</td>
+          <td>
+            <a class="mono" href="{{ url_for('assessments.live_scan', scan_id=row.scan.scan_id) }}">{{ row.scan.scan_id }}</a>
+          </td>
+          <td class="nex-evidence-cell">
+            {{ row.port.evidence }}{% if row.port.banner %} · Banner: {{ row.port.banner }}{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ brand.name }} — {{ brand.tagline }}{% endblock %}</title>
+  <meta name="description" content="NEXSHIELD — Network Intelligence & Vulnerability Assessment Software." />
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='brand/favicon.svg') }}" />
+
+  <!-- Official Typography: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Canonical NEXSHIELD Design System -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="nex-shell">
+    <aside class="nex-rail" data-nav-rail aria-label="Primary Navigation">
+      <div>
+        <a class="nex-brand-link" href="{{ url_for('main.command_center') }}">
+          <img
+            class="nex-brand-mark"
+            src="{{ url_for('static', filename='brand/nexshield-icon.svg') }}"
+            alt="NEXSHIELD Shield Icon"
+            width="34"
+            height="34"
+          />
+          <span class="nex-brand-text">
+            <span class="nex-brand-name"><span>NEX</span>SHIELD</span>
+            <span class="nex-brand-sub">{{ brand.short_name }} // v{{ brand.version }}</span>
+          </span>
+        </a>
+
+        <nav class="nex-nav-groups" aria-label="Workspace Sections">
+          <div>
+            <div class="nex-nav-heading">Operations</div>
+            <ul class="nex-nav-list">
+              <li>
+                <a class="nex-nav-link" href="{{ url_for('main.command_center') }}" {% if active_nav == 'command_center' %}aria-current="page"{% endif %}>
+                  <span class="nex-nav-link-main">
+                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>
+                    <span>Command Center</span>
+                  </span>
+                  <span class="nex-nav-code">01</span>
+                </a>
+              </li>
+              <li>
+                <a class="nex-nav-link" href="{{ url_for('assessments.new_assessment') }}" {% if active_nav == 'new_assessment' %}aria-current="page"{% endif %}>
+                  <span class="nex-nav-link-main">
+                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v6M5 8h6"/></svg>
+                    <span>New Assessment</span>
+                  </span>
+                  <span class="nex-nav-code">02</span>
+                </a>
+              </li>
+              <li>
+                <a class="nex-nav-link" href="{{ url_for('assessments.live_scan') }}" {% if active_nav == 'live_scan' %}aria-current="page"{% endif %}>
+                  <span class="nex-nav-link-main">
+                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h3l2-4 2 8 2-4h3"/></svg>
+                    <span>Live Scan</span>
+                  </span>
+                  <span class="nex-nav-code">03</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="nex-nav-heading">Intelligence</div>
+            <ul class="nex-nav-list">
+              <li>
+                <a class="nex-nav-link" href="{{ url_for('assessments.port_intelligence') }}" {% if active_nav == 'port_intelligence' %}aria-current="page"{% endif %}>
+                  <span class="nex-nav-link-main">
+                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6"/></svg>
+                    <span>Port Intelligence</span>
+                  </span>
+                  <span class="nex-nav-code">04</span>
+                </a>
+              </li>
+              <li>
+                <a class="nex-nav-link" href="{{ url_for('assessments.exposure_registry') }}" {% if active_nav == 'exposure_registry' %}aria-current="page"{% endif %}>
+                  <span class="nex-nav-link-main">
+                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2L3 4.5v3.8C3 11.4 5.1 13.6 8 14.5c2.9-.9 5-3.1 5-6.2V4.5L8 2z"/></svg>
+                    <span>Exposure Registry</span>
+                  </span>
+                  <span class="nex-nav-code">05</span>
+                </a>
+              </li>
+              <li>
+                <a class="nex-nav-link" href="{{ url_for('reports.index') }}" {% if active_nav == 'reports' %}aria-current="page"{% endif %}>
+                  <span class="nex-nav-link-main">
+                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6l3 3v9H4V2z"/><path d="M6 9h4M6 11.5h3"/></svg>
+                    <span>Reports</span>
+                  </span>
+                  <span class="nex-nav-code">06</span>
+                </a>
+              </li>
+              <li>
+                <a class="nex-nav-link" href="{{ url_for('assessments.assessment_archive') }}" {% if active_nav == 'assessment_archive' %}aria-current="page"{% endif %}>
+                  <span class="nex-nav-link-main">
+                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="3"/><path d="M3 6v7h10V6M6 9h4"/></svg>
+                    <span>Assessment Archive</span>
+                  </span>
+                  <span class="nex-nav-code">07</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="nex-nav-heading">System</div>
+            <ul class="nex-nav-list">
+              <li>
+                <a class="nex-nav-link" href="{{ url_for('main.configuration') }}" {% if active_nav == 'configuration' %}aria-current="page"{% endif %}>
+                  <span class="nex-nav-link-main">
+                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg>
+                    <span>Configuration</span>
+                  </span>
+                  <span class="nex-nav-code">08</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="nex-rail-footer">
+        <div class="nex-status-line">
+          <span class="nex-status-dot" data-health-dot aria-hidden="true"></span>
+          <span data-health-label>CHECKING ENGINE...</span>
+        </div>
+        <div class="eyebrow">{{ brand.secondary_tagline }}</div>
+      </div>
+    </aside>
+
+    <div class="nex-workspace">
+      <header class="nex-topbar">
+        <div class="nex-topbar-left">
+          <button
+            type="button"
+            class="nex-menu-toggle"
+            data-nav-toggle
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            MENU
+          </button>
+          <span class="eyebrow">{% block breadcrumb %}{{ brand.tagline }}{% endblock %}</span>
+        </div>
+
+        <div class="nex-topbar-meta">
+          <span class="nex-badge nex-badge--neutral nex-scope-badge" aria-label="Scope: Local and private lab">
+            <span class="nex-scope-full">SCOPE: LOCAL &amp; PRIVATE LAB</span>
+            <span class="nex-scope-short" aria-hidden="true">LAB SCOPE</span>
+          </span>
+        </div>
+      </header>
+
+      <main id="main-content" class="nex-main">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="nex-footer">
+        <span>{{ brand.name }} ({{ brand.short_name }}) — Network Intelligence &amp; Vulnerability Assessment Software</span>
+        <span>In-memory session storage · Authorized targets only</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

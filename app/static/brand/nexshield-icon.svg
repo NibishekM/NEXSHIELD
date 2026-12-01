@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-labelledby="nexshield-icon-title">
+  <title id="nexshield-icon-title">NEXSHIELD Geometric Shield Icon</title>
+  <!-- Outer chamfered shield -->
+  <path d="M12 10L32 5L52 10V31C52 44.5 42.8 54.4 32 59C21.2 54.4 12 44.5 12 31V10Z" fill="#111713" stroke="#C7F36B" stroke-width="2.5" stroke-linejoin="miter"/>
+  <!-- Inner structural facet -->
+  <path d="M17.5 14.5L32 10.8L46.5 14.5V30.8C46.5 41.2 39.5 49 32 52.8C24.5 49 17.5 41.2 17.5 30.8V14.5Z" fill="#1B241D"/>
+  <!-- Subtle architectural N motif: left pillar, surface-piercing diagonal, right pillar -->
+  <path d="M23 42V22H27.2L36.8 35.6V22H41V42H36.8L27.2 28.4V42H23Z" fill="#C7F36B"/>
+  <!-- Precision horizon notch -->
+  <path d="M20 18.5H44" stroke="#849084" stroke-width="1.2" stroke-opacity="0.45"/>
+</svg>

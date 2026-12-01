@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}413 Payload Too Large — {{ brand.name }}{% endblock %}
+
+{% block content %}
+<div class="nex-container">
+  <div class="nex-state-panel">
+    <span class="nex-badge nex-badge--high">HTTP 413 // PAYLOAD TOO LARGE</span>
+    <h1 style="margin-top: var(--space-4);">The submitted request exceeds the maximum allowed size.</h1>
+    <p>Reduce the request payload size and retry your request.</p>
+    <a class="nex-btn nex-btn--primary" href="{{ url_for('main.command_center') }}">Return to Command Center</a>
+  </div>
+</div>
+{% endblock %}

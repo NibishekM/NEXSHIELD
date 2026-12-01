@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Configuration — {{ brand.name }}{% endblock %}
+{% block breadcrumb %}08 // SYSTEM CONFIGURATION{% endblock %}
+
+{% block content %}
+<div class="nex-container">
+  <header class="nex-page-header">
+    <div>
+      <div class="eyebrow">08 // SYSTEM CONFIGURATION</div>
+      <h1 class="nex-page-title">Operational Policy &amp; Limits</h1>
+      <p class="nex-page-lead">Read-only view of validated runtime bounds, target authorization policy, and advisory coverage.</p>
+    </div>
+  </header>
+
+  <section class="nex-grid-asymmetric">
+    <div class="nex-surface">
+      <div class="eyebrow">SCANNER &amp; RUNTIME BOUNDS</div>
+      <h2 style="margin-top: var(--space-2); margin-bottom: var(--space-4);">Enforced Limits</h2>
+      <ul class="nex-spec-list">
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Application Version</span>
+          <span class="nex-spec-value">{{ safe_settings.app_name }} v{{ safe_settings.app_version }}</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Default Socket Timeout</span>
+          <span class="nex-spec-value">{{ safe_settings.default_timeout_seconds }} s (max {{ safe_settings.max_timeout_seconds }} s)</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Max Per-Scan Concurrency</span>
+          <span class="nex-spec-value">{{ safe_settings.max_concurrency }} threads</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Max Global Active Scans</span>
+          <span class="nex-spec-value">{{ safe_settings.max_active_scans }}</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Max Ports Per Scan</span>
+          <span class="nex-spec-value">{{ safe_settings.max_ports }}</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Max Synchronous Duration</span>
+          <span class="nex-spec-value">{{ safe_settings.max_duration_seconds }} s</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Max Banner Capture</span>
+          <span class="nex-spec-value">{{ safe_settings.max_banner_bytes }} bytes</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">In-Memory History Limit</span>
+          <span class="nex-spec-value">{{ safe_settings.max_history }} scans</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Max Request Payload</span>
+          <span class="nex-spec-value">{{ safe_settings.max_request_bytes }} bytes</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Log Level</span>
+          <span class="nex-spec-value">{{ safe_settings.log_level }}</span>
+        </li>
+      </ul>
+    </div>
+
+    <aside class="nex-surface">
+      <div class="eyebrow">AUTHORIZATION &amp; ADVISORIES</div>
+      <h2 style="margin-top: var(--space-2); margin-bottom: var(--space-4);">Target Scope Policy</h2>
+      <ul class="nex-spec-list">
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Permitted CIDRs</span>
+          <span class="nex-spec-value">{{ safe_settings.allowed_cidrs | join(', ') }}</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Permitted Hostnames</span>
+          <span class="nex-spec-value">{{ safe_settings.allowed_hostnames | join(', ') }}</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Private DNS Resolution</span>
+          <span class="nex-spec-value">{{ safe_settings.allow_private_dns }}</span>
+        </li>
+        <li class="nex-spec-row">
+          <span class="nex-spec-label">Advisory Catalog</span>
+          <span class="nex-spec-value">{{ safe_settings.advisory_coverage }} ({{ safe_settings.advisory_record_count }})</span>
+        </li>
+      </ul>
+      <hr class="nex-divider" />
+      <p style="margin-bottom: 0; font-size: var(--text-sm);">
+        Configuration values are read-only at runtime. Secrets and signing keys are never exposed in the UI or API.
+      </p>
+    </aside>
+  </section>
+</div>
+{% endblock %}

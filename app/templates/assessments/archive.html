@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Assessment Archive — {{ brand.name }}{% endblock %}
+{% block breadcrumb %}07 // ASSESSMENT ARCHIVE{% endblock %}
+
+{% block content %}
+<div class="nex-container">
+  <header class="nex-page-header">
+    <div>
+      <div class="eyebrow">07 // ASSESSMENT ARCHIVE</div>
+      <h1 class="nex-page-title">Session Scan History</h1>
+      <p class="nex-page-lead">In-memory record of assessments executed during the current server session (max {{ max_history }}).</p>
+    </div>
+    <div>
+      <a class="nex-btn nex-btn--primary" href="{{ url_for('assessments.new_assessment') }}">New Assessment</a>
+    </div>
+  </header>
+
+  <div class="nex-alert nex-alert--info">
+    <strong>In-Memory Storage Notice:</strong> Assessment records are retained in process memory only and are cleared when the Flask application restarts.
+  </div>
+
+  {% if not records %}
+  <div class="nex-state-panel">
+    <div class="eyebrow">ARCHIVE EMPTY // 0 RECORDS</div>
+    <h2 style="margin-top: var(--space-3);">No archived assessments found.</h2>
+    <p>Execute an authorized target scan to record assessment telemetry in this session.</p>
+    <a class="nex-btn nex-btn--primary" href="{{ url_for('assessments.new_assessment') }}">Run First Assessment</a>
+  </div>
+  {% else %}
+  <div class="nex-filter-bar">
+    <div>
+      <label class="nex-label" for="arch-search">Filter by Target or Scan ID</label>
+      <input class="nex-input" id="arch-search" type="search" placeholder="e.g. 127.0.0.1 or scan ID..." />
+    </div>
+    <div>
+      <label class="nex-label" for="arch-status">Scan Status</label>
+      <select class="nex-select" id="arch-status">
+        <option value="all">All Statuses</option>
+        <option value="completed">completed</option>
+        <option value="timed_out">timed_out</option>
+        <option value="cancelled">cancelled</option>
+        <option value="failed">failed</option>
+      </select>
+    </div>
+    <div></div>
+  </div>
+
+  <div class="nex-table-wrap">
+    <table class="nex-table" id="nex-archive-table">
+      <thead>
+        <tr>
+          <th>Scan ID</th>
+          <th>Target / IP</th>
+          <th>Completed (UTC)</th>
+          <th>Status</th>
+          <th>Ports (Open/Checked)</th>
+          <th>Intelligence</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rec in records %}
+        <tr data-status="{{ rec.scan.status }}" data-search="{{ rec.scan.scan_id }} {{ rec.scan.target }} {{ rec.scan.scanned_address }}">
+          <td class="mono">{{ rec.scan.scan_id }}</td>
+          <td>
+            <div class="mono">{{ rec.scan.target }}</div>
+            <div class="eyebrow">{{ rec.scan.scanned_address }}</div>
+          </td>
+          <td class="mono" style="font-size: var(--text-xs);">{{ rec.scan.completed_at }}</td>
+          <td>
+            <span class="nex-badge {% if rec.scan.status == 'completed' %}nex-badge--clear{% elif rec.scan.status == 'timed_out' %}nex-badge--high{% else %}nex-badge--neutral{% endif %}">
+              {{ rec.scan.status | upper }}
+            </span>
+          </td>
+          <td class="mono">{{ rec.scan.open_count }} / {{ rec.scan.total_ports_checked }}</td>
+          <td>
+            {% if rec.analysis %}
+            <span class="nex-badge nex-badge--clear">{{ rec.analysis.total_findings }} {{ 'FINDING' if rec.analysis.total_findings == 1 else 'FINDINGS' }}</span>
+            {% else %}
+            <span class="nex-badge nex-badge--neutral">NOT ANALYZED</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="nex-btn-group">
+              <a class="nex-btn nex-btn--secondary nex-btn--sm" href="{{ url_for('assessments.live_scan', scan_id=rec.scan.scan_id) }}">Scan</a>
+              {% if rec.analysis %}
+              <a class="nex-btn nex-btn--secondary nex-btn--sm" href="{{ url_for('assessments.exposure_registry', scan_id=rec.scan.scan_id) }}">Findings</a>
+              {% elif rec.scan.status != 'failed' %}
+              <button type="button" class="nex-btn nex-btn--primary nex-btn--sm" data-analyze-scan="{{ rec.scan.scan_id }}">Analyze</button>
+              {% endif %}
+              <a class="nex-btn nex-btn--secondary nex-btn--sm" href="{{ url_for('reports.index', scan_id=rec.scan.scan_id) }}">Report</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

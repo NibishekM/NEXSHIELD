@@ -1,0 +1,146 @@
+/* ==========================================================================
+   NEXSHIELD (NEX) — Official Design Tokens
+   Phase 1: Brand & Design Foundation
+   Philosophy: Premium minimalism meets technical precision
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Core Brand Palette
+     ------------------------------------------------------------------------ */
+  --color-obsidian: #111713;
+  --color-graphite: #1B241D;
+  --color-electric-lime: #C7F36B;
+  --color-soft-ivory: #F3F5EF;
+  --color-muted-sage: #849084;
+  --color-alert-amber: #E9A23B;
+
+  /* Semantic Critical & Status Colors */
+  --color-critical-red: #E05252;
+  --color-critical-red-muted: rgba(224, 82, 82, 0.14);
+  --color-alert-amber-muted: rgba(233, 162, 59, 0.14);
+  --color-electric-lime-muted: rgba(199, 243, 107, 0.12);
+  --color-muted-sage-muted: rgba(132, 144, 132, 0.16);
+
+  /* ------------------------------------------------------------------------
+     2. Semantic Surface, Text & Border Tokens (Default Dark Workspace)
+     ------------------------------------------------------------------------ */
+  --bg-canvas: var(--color-obsidian);
+  --bg-surface: var(--color-graphite);
+  --bg-surface-hover: #212C24;
+  --bg-surface-sunken: #0D120F;
+
+  --text-primary: var(--color-soft-ivory);
+  --text-secondary: #C6CEC3;
+  --text-muted: var(--color-muted-sage);
+  --text-inverse: var(--color-obsidian);
+
+  --accent-primary: var(--color-electric-lime);
+  --accent-primary-hover: #D4F788;
+  --accent-primary-text: var(--color-obsidian);
+
+  --border-hairline: rgba(132, 144, 132, 0.18);
+  --border-subtle: rgba(132, 144, 132, 0.28);
+  --border-strong: rgba(243, 245, 239, 0.24);
+  --border-accent: rgba(199, 243, 107, 0.45);
+
+  /* Risk & Severity Semantics */
+  --severity-critical: var(--color-critical-red);
+  --severity-critical-bg: var(--color-critical-red-muted);
+  --severity-high: var(--color-alert-amber);
+  --severity-high-bg: var(--color-alert-amber-muted);
+  --severity-medium: #D8B95A;
+  --severity-medium-bg: rgba(216, 185, 90, 0.12);
+  --severity-low: var(--color-muted-sage);
+  --severity-low-bg: var(--color-muted-sage-muted);
+  --severity-clear: var(--color-electric-lime);
+  --severity-clear-bg: var(--color-electric-lime-muted);
+
+  /* ------------------------------------------------------------------------
+     3. Typography
+     ------------------------------------------------------------------------ */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Modular Type Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 2rem;        /* 32px */
+  --text-4xl: 2.75rem;     /* 44px */
+
+  /* Line Heights */
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.1em;
+  --tracking-mono: 0.02em;
+
+  /* ------------------------------------------------------------------------
+     4. Spacing Scale (4px Base Unit)
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+
+  /* Layout Constraints */
+  --container-max: 1360px;
+  --container-reading: 72ch;
+  --sidebar-width: 248px;
+  --topbar-height: 64px;
+
+  /* ------------------------------------------------------------------------
+     5. Radii, Borders & Restrained Elevation
+     ------------------------------------------------------------------------ */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 9999px;
+
+  --border-width: 1px;
+
+  /* Restrained shadows — borders carry primary hierarchy */
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --focus-ring: 0 0 0 2px var(--color-obsidian), 0 0 0 4px var(--color-electric-lime);
+
+  /* ------------------------------------------------------------------------
+     6. Motion & Micro-Interactions
+     ------------------------------------------------------------------------ */
+  --ease-technical: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  --transition-colors: color var(--duration-fast) var(--ease-technical),
+                       background-color var(--duration-fast) var(--ease-technical),
+                       border-color var(--duration-fast) var(--ease-technical);
+  --transition-transform: transform var(--duration-base) var(--ease-technical);
+
+  /* Z-Index Layers */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-modal: 60;
+  --z-toast: 80;
+}

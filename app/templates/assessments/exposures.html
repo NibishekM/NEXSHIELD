@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Exposure Registry — {{ brand.name }}{% endblock %}
+{% block breadcrumb %}05 // EXPOSURE REGISTRY{% endblock %}
+
+{% block content %}
+<div class="nex-container">
+  <header class="nex-page-header">
+    <div>
+      <div class="eyebrow">05 // EXPOSURE REGISTRY</div>
+      <h1 class="nex-page-title">Vulnerability Intelligence</h1>
+      <p class="nex-page-lead">Evidence-backed findings distinguishing verified vulnerabilities, potential matches, exposure risks, and observations.</p>
+    </div>
+    <div class="nex-btn-group">
+      {% if unanalyzed_scans %}
+      <button type="button" class="nex-btn nex-btn--primary" data-analyze-scan="{{ unanalyzed_scans[0].scan_id }}">
+        Analyze Scan ({{ unanalyzed_scans[0].scan_id }})
+      </button>
+      {% endif %}
+      <a class="nex-btn nex-btn--secondary" href="{{ url_for('assessments.new_assessment') }}">New Assessment</a>
+    </div>
+  </header>
+
+  {% if not findings %}
+  <div class="nex-state-panel">
+    <div class="eyebrow">EMPTY REGISTRY // NO FINDINGS</div>
+    <h2 style="margin-top: var(--space-3);">No analyzed findings recorded yet.</h2>
+    {% if unanalyzed_scans %}
+    <p>
+      Scan <span class="mono">{{ unanalyzed_scans[0].scan_id }}</span> ({{ unanalyzed_scans[0].target }})
+      is stored in memory and ready for analysis.
+    </p>
+    <button type="button" class="nex-btn nex-btn--primary" data-analyze-scan="{{ unanalyzed_scans[0].scan_id }}">
+      Analyze Stored Scan
+    </button>
+    {% else %}
+    <p>Execute and analyze an authorized target scan to populate the Exposure Registry.</p>
+    <a class="nex-btn nex-btn--primary" href="{{ url_for('assessments.new_assessment') }}">Run Assessment</a>
+    {% endif %}
+  </div>
+  {% else %}
+  <div class="nex-filter-bar">
+    <div>
+      <label class="nex-label" for="exp-search">Search Title, Evidence, Rule, or IP</label>
+      <input class="nex-input" id="exp-search" type="search" placeholder="e.g. SSH, NEX-RULE-001, 127.0.0.1..." />
+    </div>
+    <div>
+      <label class="nex-label" for="exp-severity">Severity</label>
+      <select class="nex-select" id="exp-severity">
+        <option value="all">All Severities</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+        <option value="Informational">Informational</option>
+      </select>
+    </div>
+    <div>
+      <label class="nex-label" for="exp-status">Verification Status</label>
+      <select class="nex-select" id="exp-status">
+        <option value="all">All Statuses</option>
+        <option value="verified_vulnerability">verified_vulnerability</option>
+        <option value="potential_vulnerability">potential_vulnerability</option>
+        <option value="exposure_risk">exposure_risk</option>
+        <option value="security_observation">security_observation</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="nex-finding-list" id="nex-findings-list">
+    {% for f in findings %}
+    <article
+      class="nex-finding-item"
+      data-severity="{{ f.severity }}"
+      data-verification="{{ f.verification_status }}"
+      data-search="{{ f.title }} {{ f.evidence }} {{ f.rule_id }} {{ f.affected_ip }} {{ f.detected_service or '' }} {{ f.cve_id or '' }}"
+    >
+      <div class="nex-finding-header">
+        <div>
+          <div class="eyebrow">{{ f.rule_id }} · {{ f.category }}</div>
+          <h2 style="margin-top: var(--space-1); margin-bottom: 0; font-size: var(--text-xl);">{{ f.title }}</h2>
+        </div>
+        <div class="nex-finding-badges">
+          <span class="nex-badge {% if f.severity == 'Critical' %}nex-badge--critical{% elif f.severity == 'High' %}nex-badge--high{% elif f.severity == 'Medium' %}nex-badge--medium{% else %}nex-badge--neutral{% endif %}">
+            SEVERITY: {{ f.severity | upper }}
+          </span>
+          <span class="nex-badge nex-badge--neutral">CONFIDENCE: {{ f.confidence | upper }}</span>
+          <span class="nex-badge {% if f.verification_status == 'verified_vulnerability' %}nex-badge--verified{% elif f.verification_status == 'potential_vulnerability' %}nex-badge--potential{% elif f.verification_status == 'exposure_risk' %}nex-badge--exposure{% else %}nex-badge--observation{% endif %}">
+            {{ f.verification_status | upper }}
+          </span>
+        </div>
+      </div>
+
+      <div class="nex-finding-meta">
+        <span>TARGET: {{ f.affected_ip }}{% if f.affected_port %}:{{ f.affected_port }}{% endif %}</span>
+        <span>SERVICE: {{ f.detected_service or 'unknown' }}</span>
+        <span>SCAN: {{ f.scan_id }}</span>
+        {% if f.cve_id %}
+        <span>ADVISORY: {{ f.cve_id }}{% if f.cvss_score is not none %} (CVSS {{ f.cvss_score }}){% endif %}</span>
+        {% endif %}
+      </div>
+
+      <p>{{ f.description }}</p>
+
+      <div class="nex-finding-details">
+        <div>
+          <div class="eyebrow">EVIDENCE &amp; IMPACT</div>
+          <p class="mono" style="font-size: var(--text-xs); margin-top: var(--space-2);">{{ f.evidence }}</p>
+          <p style="font-size: var(--text-sm); margin-bottom: 0;">{{ f.security_impact }}</p>
+        </div>
+        <div>
+          <div class="eyebrow">REMEDIATION &amp; RATIONALE</div>
+          <p style="font-size: var(--text-sm); margin-top: var(--space-2);">{{ f.remediation }}</p>
+          <p style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: 0;">{{ f.severity_rationale }}</p>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+
+# Local databases & Flask instance data
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & runtime output
+logs/
+*.log
+
+# Generated scan reports & exports
+reports/
+exports/
+
+# Temporary & OS/IDE files
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

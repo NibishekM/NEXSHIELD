@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}404 Not Found — {{ brand.name }}{% endblock %}
+
+{% block content %}
+<div class="nex-container">
+  <div class="nex-state-panel">
+    <span class="nex-badge nex-badge--high">HTTP 404 // NOT FOUND</span>
+    <h1 style="margin-top: var(--space-4);">The requested resource could not be located.</h1>
+    <p>Verify the URL path or return to the NEXSHIELD Command Center.</p>
+    <a class="nex-btn nex-btn--primary" href="{{ url_for('main.command_center') }}">Return to Command Center</a>
+  </div>
+</div>
+{% endblock %}
