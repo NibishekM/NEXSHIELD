@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-labelledby="nexshield-favicon-title">
   <title id="nexshield-favicon-title">NEXSHIELD Favicon</title>
-  <path d="M10 9L32 4L54 9V31C54 45.2 44.2 55.6 32 60C19.8 55.6 10 45.2 10 31V9Z" fill="#111713" stroke="#C7F36B" stroke-width="3" stroke-linejoin="miter"/>
-  <path d="M21 44V20H26.2L37.8 36.2V20H43V44H37.8L26.2 27.8V44H21Z" fill="#C7F36B"/>
+  <rect width="64" height="64" rx="12" fill="#111713"/>
+  <path d="M14 50V20L20 14H27L37 29H28.5L22 19.25V50H14Z" fill="#C7F36B"/>
+  <path d="M50 14V44L44 50H37L27 35H35.5L42 44.75V14H50Z" fill="#F3F5EF"/>
 </svg>

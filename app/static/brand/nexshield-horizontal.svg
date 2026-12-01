@@ -1,25 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 64" width="340" height="64" fill="none" role="img" aria-labelledby="nexshield-horizontal-title">
-  <title id="nexshield-horizontal-title">NEXSHIELD Horizontal Lockup</title>
-  <style>
-    .lockup-primary { fill: #111713; }
-    .lockup-accent { fill: #1B241D; }
-    .lockup-sub { fill: #849084; }
-    @media (prefers-color-scheme: dark) {
-      .lockup-primary { fill: #F3F5EF; }
-      .lockup-accent { fill: #C7F36B; }
-      .lockup-sub { fill: #849084; }
-    }
-  </style>
-  <!-- Shield Mark -->
-  <path d="M12 10L32 5L52 10V31C52 44.5 42.8 54.4 32 59C21.2 54.4 12 44.5 12 31V10Z" fill="#111713" stroke="#C7F36B" stroke-width="2.5" stroke-linejoin="miter"/>
-  <path d="M17.5 14.5L32 10.8L46.5 14.5V30.8C46.5 41.2 39.5 49 32 52.8C24.5 49 17.5 41.2 17.5 30.8V14.5Z" fill="#1B241D"/>
-  <path d="M23 42V22H27.2L36.8 35.6V22H41V42H36.8L27.2 28.4V42H23Z" fill="#C7F36B"/>
-  <path d="M20 18.5H44" stroke="#849084" stroke-width="1.2" stroke-opacity="0.45"/>
-  <!-- Vertical Hairline Divider -->
-  <line x1="66" y1="14" x2="66" y2="50" stroke="#849084" stroke-width="1" stroke-opacity="0.4"/>
-  <!-- Wordmark + Tagline -->
-  <text x="80" y="36" font-family="'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" letter-spacing="0.14em">
-    <tspan class="lockup-accent">NEX</tspan><tspan class="lockup-primary">SHIELD</tspan>
+  <title id="nexshield-horizontal-title">NEXSHIELD Horizontal Logo</title>
+  <path d="M10 54V18L18 10H26L38 28H28L20 16V54H10Z" fill="#C7F36B"/>
+  <path d="M54 10V46L46 54H38L26 36H36L44 48V10H54Z" fill="#F3F5EF"/>
+  <line x1="72" y1="14" x2="72" y2="50" stroke="#849084" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="90" y="36" font-family="'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif" font-size="25" font-weight="700" letter-spacing="0.14em">
+    <tspan fill="#C7F36B">NEX</tspan><tspan fill="#F3F5EF">SHIELD</tspan>
   </text>
-  <text x="81" y="50" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="500" letter-spacing="0.22em" class="lockup-sub">DISCOVER · ANALYZE · DEFEND</text>
+  <text x="91" y="50" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="500" letter-spacing="0.2em" fill="#849084">DISCOVER · ANALYZE · DEFEND</text>
 </svg>

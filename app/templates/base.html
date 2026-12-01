@@ -26,10 +26,10 @@
         <a class="nex-brand-link" href="{{ url_for('main.command_center') }}">
           <img
             class="nex-brand-mark"
-            src="{{ url_for('static', filename='brand/nexshield-icon.svg') }}"
-            alt="NEXSHIELD Shield Icon"
-            width="34"
-            height="34"
+            src="{{ url_for('static', filename='brand/nexshield-compact.svg') }}"
+            alt="NEXSHIELD Mark"
+            width="32"
+            height="32"
           />
           <span class="nex-brand-text">
             <span class="nex-brand-name"><span>NEX</span>SHIELD</span>
@@ -44,28 +44,25 @@
               <li>
                 <a class="nex-nav-link" href="{{ url_for('main.command_center') }}" {% if active_nav == 'command_center' %}aria-current="page"{% endif %}>
                   <span class="nex-nav-link-main">
-                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>
+                    <svg class="nex-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
                     <span>Command Center</span>
                   </span>
-                  <span class="nex-nav-code">01</span>
                 </a>
               </li>
               <li>
                 <a class="nex-nav-link" href="{{ url_for('assessments.new_assessment') }}" {% if active_nav == 'new_assessment' %}aria-current="page"{% endif %}>
                   <span class="nex-nav-link-main">
-                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v6M5 8h6"/></svg>
+                    <svg class="nex-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
                     <span>New Assessment</span>
                   </span>
-                  <span class="nex-nav-code">02</span>
                 </a>
               </li>
               <li>
                 <a class="nex-nav-link" href="{{ url_for('assessments.live_scan') }}" {% if active_nav == 'live_scan' %}aria-current="page"{% endif %}>
                   <span class="nex-nav-link-main">
-                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h3l2-4 2 8 2-4h3"/></svg>
+                    <svg class="nex-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                     <span>Live Scan</span>
                   </span>
-                  <span class="nex-nav-code">03</span>
                 </a>
               </li>
             </ul>
@@ -77,37 +74,33 @@
               <li>
                 <a class="nex-nav-link" href="{{ url_for('assessments.port_intelligence') }}" {% if active_nav == 'port_intelligence' %}aria-current="page"{% endif %}>
                   <span class="nex-nav-link-main">
-                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6"/></svg>
+                    <svg class="nex-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
                     <span>Port Intelligence</span>
                   </span>
-                  <span class="nex-nav-code">04</span>
                 </a>
               </li>
               <li>
                 <a class="nex-nav-link" href="{{ url_for('assessments.exposure_registry') }}" {% if active_nav == 'exposure_registry' %}aria-current="page"{% endif %}>
                   <span class="nex-nav-link-main">
-                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2L3 4.5v3.8C3 11.4 5.1 13.6 8 14.5c2.9-.9 5-3.1 5-6.2V4.5L8 2z"/></svg>
+                    <svg class="nex-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                     <span>Exposure Registry</span>
                   </span>
-                  <span class="nex-nav-code">05</span>
                 </a>
               </li>
               <li>
                 <a class="nex-nav-link" href="{{ url_for('reports.index') }}" {% if active_nav == 'reports' %}aria-current="page"{% endif %}>
                   <span class="nex-nav-link-main">
-                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6l3 3v9H4V2z"/><path d="M6 9h4M6 11.5h3"/></svg>
+                    <svg class="nex-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                     <span>Reports</span>
                   </span>
-                  <span class="nex-nav-code">06</span>
                 </a>
               </li>
               <li>
                 <a class="nex-nav-link" href="{{ url_for('assessments.assessment_archive') }}" {% if active_nav == 'assessment_archive' %}aria-current="page"{% endif %}>
                   <span class="nex-nav-link-main">
-                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="3"/><path d="M3 6v7h10V6M6 9h4"/></svg>
+                    <svg class="nex-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
                     <span>Assessment Archive</span>
                   </span>
-                  <span class="nex-nav-code">07</span>
                 </a>
               </li>
             </ul>
@@ -119,10 +112,9 @@
               <li>
                 <a class="nex-nav-link" href="{{ url_for('main.configuration') }}" {% if active_nav == 'configuration' %}aria-current="page"{% endif %}>
                   <span class="nex-nav-link-main">
-                    <svg class="nex-nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg>
+                    <svg class="nex-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg>
                     <span>Configuration</span>
                   </span>
-                  <span class="nex-nav-code">08</span>
                 </a>
               </li>
             </ul>
@@ -149,7 +141,8 @@
             aria-expanded="false"
             aria-label="Toggle navigation menu"
           >
-            MENU
+            <svg class="nex-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <span>Menu</span>
           </button>
           <span class="eyebrow">{% block breadcrumb %}{{ brand.tagline }}{% endblock %}</span>
         </div>

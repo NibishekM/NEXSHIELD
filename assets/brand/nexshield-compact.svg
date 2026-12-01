@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" fill="none" role="img" aria-labelledby="nexshield-compact-title">
+  <title id="nexshield-compact-title">NEXSHIELD Compact Mark</title>
+  <path d="M10 54V18L18 10H26L38 28H28L20 16V54H10Z" fill="#C7F36B"/>
+  <path d="M54 10V46L46 54H38L26 36H36L44 48V10H54Z" fill="#F3F5EF"/>
+</svg>
