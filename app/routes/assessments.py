@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 from flask import Blueprint, current_app, jsonify, render_template, request
 
 from app.analyzer import AnalysisEngine
+from app.demo import get_active_stores, is_demo_mode
 from app.scanner import DuplicateScanError, ScanCapacityError, ScanEngine
 
 assessments_bp = Blueprint("assessments", __name__, url_prefix="/assessments")
@@ -16,11 +17,24 @@ _SCAN_ID_RE = re.compile(r"^[a-f0-9]{12}$")
 
 
 def _get_engine() -> ScanEngine:
-    return current_app.extensions["scan_engine"]
+    return get_active_stores()[0]
 
 
 def _get_analyzer() -> AnalysisEngine:
-    return current_app.extensions["analysis_engine"]
+    return get_active_stores()[1]
+
+
+def _demo_readonly_response():
+    return (
+        jsonify(
+            {
+                "status": "error",
+                "error_code": "DEMO_MODE_READ_ONLY",
+                "message": "Demo Mode is read-only. Switch to Live Mode to validate targets, run scans, or trigger live analysis.",
+            }
+        ),
+        403,
+    )
 
 
 def _is_same_origin(url_value: str, expected_host: str) -> bool:
@@ -209,6 +223,8 @@ def assessment_archive():
 @assessments_bp.post("/api/validate-target")
 def api_validate_target():
     """Validate a scan target against the restrictive authorization policy."""
+    if is_demo_mode():
+        return _demo_readonly_response()
     payload = request.get_json(silent=True)
     if not isinstance(payload, dict):
         return (
@@ -225,6 +241,8 @@ def api_validate_target():
 @assessments_bp.post("/api/scans")
 def api_create_scan():
     """Validate and execute a synchronous, bounded TCP port scan."""
+    if is_demo_mode():
+        return _demo_readonly_response()
     payload = request.get_json(silent=True)
     if not isinstance(payload, dict):
         return (
@@ -303,6 +321,8 @@ def api_get_scan(scan_id: str):
 @assessments_bp.post("/api/scans/<scan_id>/analyze")
 def api_analyze_scan(scan_id: str):
     """Analyze an existing in-memory ScanResult and return structured findings."""
+    if is_demo_mode():
+        return _demo_readonly_response()
     if request.get_data() and request.get_json(silent=True) is None:
         return (
             jsonify({"status": "error", "error_code": "INVALID_JSON", "message": "Malformed JSON body."}),

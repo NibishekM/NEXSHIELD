@@ -148,10 +148,33 @@
         </div>
 
         <div class="nex-topbar-meta">
+          <form class="nex-mode-switch" method="post" action="{{ url_for('main.set_mode') }}" aria-label="Data mode switch">
+            <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}" />
+            <button
+              type="submit"
+              name="mode"
+              value="live"
+              class="nex-mode-btn{% if not demo_mode %} is-active{% endif %}"
+              aria-pressed="{{ 'false' if demo_mode else 'true' }}"
+            >LIVE</button>
+            <button
+              type="submit"
+              name="mode"
+              value="demo"
+              class="nex-mode-btn nex-mode-btn--demo{% if demo_mode %} is-active{% endif %}"
+              aria-pressed="{{ 'true' if demo_mode else 'false' }}"
+            >DEMO</button>
+          </form>
+          {% if demo_mode %}
+          <span class="nex-badge nex-badge--high nex-mode-badge" aria-label="Demo Mode active: illustrative sample data">
+            DEMO DATA
+          </span>
+          {% else %}
           <span class="nex-badge nex-badge--neutral nex-scope-badge" aria-label="Scope: Local and private lab">
             <span class="nex-scope-full">SCOPE: LOCAL &amp; PRIVATE LAB</span>
             <span class="nex-scope-short" aria-hidden="true">LAB SCOPE</span>
           </span>
+          {% endif %}
         </div>
       </header>
 

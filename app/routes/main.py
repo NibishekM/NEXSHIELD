@@ -2,18 +2,45 @@
 
 from __future__ import annotations
 
-from flask import Blueprint, current_app, jsonify, render_template
+from flask import Blueprint, current_app, jsonify, redirect, render_template, request, session, url_for
 
 from app.analyzer.models import SEVERITIES
+from app.demo import get_active_stores
+from app.routes.assessments import _is_same_origin
 
 main_bp = Blueprint("main", __name__)
 
 
+def _safe_next_path(raw_next: str | None) -> str:
+    if not raw_next:
+        return url_for("main.command_center")
+    candidate = raw_next.strip()
+    if candidate.startswith("/") and not candidate.startswith("//"):
+        return candidate
+    return url_for("main.command_center")
+
+
+@main_bp.post("/mode")
+def set_mode():
+    """Toggle session data context between Live Mode and read-only Demo Mode."""
+    expected_host = request.host
+    origin = request.headers.get("Origin")
+    referer = request.headers.get("Referer")
+    if origin is not None and not _is_same_origin(origin, expected_host):
+        return jsonify({"status": "error", "error_code": "CROSS_ORIGIN_FORBIDDEN"}), 403
+    if origin is None and referer is not None and not _is_same_origin(referer, expected_host):
+        return jsonify({"status": "error", "error_code": "CROSS_ORIGIN_FORBIDDEN"}), 403
+
+    requested_mode = (request.form.get("mode") or "").strip().lower()
+    if requested_mode in {"demo", "live"}:
+        session["demo_mode"] = requested_mode == "demo"
+    return redirect(_safe_next_path(request.form.get("next")))
+
+
 @main_bp.get("/")
 def command_center():
-    """Render the NEXSHIELD Command Center with real in-memory scan and analysis summaries."""
-    scan_engine = current_app.extensions["scan_engine"]
-    analysis_engine = current_app.extensions["analysis_engine"]
+    """Render the NEXSHIELD Command Center with active Live or Demo scan summaries."""
+    scan_engine, analysis_engine = get_active_stores()
 
     scans = scan_engine.list_scans()
     severity_totals = {sev: 0 for sev in SEVERITIES}

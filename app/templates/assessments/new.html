@@ -13,6 +13,12 @@
     </div>
   </header>
 
+  {% if demo_mode %}
+  <div class="nex-alert nex-alert--info" style="margin-bottom: var(--space-6);">
+    <strong>Demo Mode Active (Read-Only):</strong> Sample assessments are loaded across the workspace. Switch to <strong>LIVE</strong> in the top bar to validate targets or execute controlled scans.
+  </div>
+  {% endif %}
+
   <section class="nex-grid-asymmetric">
     <form
       class="nex-surface"

@@ -8,6 +8,7 @@ from typing import Any
 from flask import Flask, jsonify, render_template, request
 
 from app.analyzer import AnalysisEngine
+from app.demo import is_demo_mode
 from app.scanner import ScanEngine, TargetPolicy
 from config import get_config
 
@@ -119,7 +120,8 @@ def _register_context_processors(app: Flask) -> None:
                 "tagline": app.config["APP_TAGLINE"],
                 "secondary_tagline": app.config["APP_SECONDARY_TAGLINE"],
                 "version": app.config["APP_VERSION"],
-            }
+            },
+            "demo_mode": is_demo_mode(),
         }
 
 

@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 
 from flask import Blueprint, Response, current_app, jsonify, render_template, request
 
+from app.demo import get_active_stores, is_demo_mode
+
 reports_bp = Blueprint("reports", __name__, url_prefix="/reports")
 
 _SCAN_ID_RE = re.compile(r"^[a-f0-9]{12}$")
@@ -17,8 +19,7 @@ _SCAN_ID_RE = re.compile(r"^[a-f0-9]{12}$")
 def index():
     """Render the Intelligence Reports view for a selected or latest stored scan."""
     scan_id = request.args.get("scan_id", "").strip()
-    scan_engine = current_app.extensions["scan_engine"]
-    analysis_engine = current_app.extensions["analysis_engine"]
+    scan_engine, analysis_engine = get_active_stores()
 
     scans = scan_engine.list_scans()
     selected_scan = None
@@ -53,18 +54,20 @@ def export_json(scan_id: str):
     if not _SCAN_ID_RE.match(scan_id):
         return jsonify({"status": "error", "error_code": "SCAN_NOT_FOUND", "message": "Scan not found."}), 404
 
-    scan_engine = current_app.extensions["scan_engine"]
-    analysis_engine = current_app.extensions["analysis_engine"]
+    scan_engine, analysis_engine = get_active_stores()
 
     scan = scan_engine.get_scan(scan_id)
     if scan is None:
         return jsonify({"status": "error", "error_code": "SCAN_NOT_FOUND", "message": "Scan not found."}), 404
 
     analysis = analysis_engine.get_analysis(scan_id)
+    demo = is_demo_mode()
     report_payload = {
         "product": current_app.config["APP_NAME"],
         "version": current_app.config["APP_VERSION"],
         "exported_at": datetime.now(timezone.utc).isoformat(),
+        "demo_mode": demo,
+        "illustrative_sample": demo,
         "persistent_storage": False,
         "advisory_coverage": analysis_engine.catalog.coverage_status,
         "scan": scan.to_dict(),

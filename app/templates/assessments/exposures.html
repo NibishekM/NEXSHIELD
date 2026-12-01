@@ -21,6 +21,12 @@
     </div>
   </header>
 
+  {% if demo_mode %}
+  <div class="nex-alert nex-alert--info" style="margin-bottom: var(--space-6);">
+    <strong>Demo Mode (Illustrative Sample Data):</strong> Displaying sample findings from preloaded lab scenarios. Switch to <strong>LIVE</strong> for real scan analysis.
+  </div>
+  {% endif %}
+
   {% if not findings %}
   <div class="nex-state-panel">
     <div class="eyebrow">EMPTY REGISTRY // NO FINDINGS</div>

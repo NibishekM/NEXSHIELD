@@ -198,3 +198,60 @@ def test_archive_finding_pluralization_for_zero_and_multiple_findings():
     archive_body = app.test_client().get("/assessments/archive").get_data(as_text=True)
     assert "0 FINDINGS" in archive_body
     assert "2 FINDINGS" in archive_body
+
+
+def test_demo_mode_toggle_unified_screens_and_readonly_api():
+    app = create_app("testing")
+    client = app.test_client()
+
+    # Default is Live Mode (empty)
+    cc_live = client.get("/").get_data(as_text=True)
+    assert "No assessments have been performed yet." in cc_live
+    assert "DEMO DATA" not in cc_live
+
+    # Switch to Demo Mode via POST /mode
+    toggle_res = client.post("/mode", data={"mode": "demo", "next": "/"}, follow_redirects=True)
+    assert toggle_res.status_code == 200
+    cc_demo = toggle_res.get_data(as_text=True)
+    assert "DEMO DATA" in cc_demo
+    assert "192.168.56.10" in cc_demo
+
+    # All 8 screens render cleanly in Demo Mode using the same templates
+    for path in (
+        "/",
+        "/assessments/new",
+        "/assessments/live",
+        "/assessments/ports",
+        "/assessments/exposures",
+        "/assessments/archive",
+        "/reports/",
+        "/configuration",
+    ):
+        res = client.get(path)
+        assert res.status_code == 200, f"Demo Mode failed on {path}"
+        assert "DEMO DATA" in res.get_data(as_text=True)
+
+    # Read-only enforcement on POST APIs while in Demo Mode
+    for endpoint, payload in (
+        ("/assessments/api/validate-target", {"target": "127.0.0.1"}),
+        ("/assessments/api/scans", {"target": "127.0.0.1", "ports": "80"}),
+        ("/assessments/api/scans/d00000000001/analyze", {}),
+    ):
+        api_res = client.post(endpoint, json=payload)
+        assert api_res.status_code == 403
+        assert api_res.get_json()["error_code"] == "DEMO_MODE_READ_ONLY"
+
+    # Demo JSON export succeeds and marks illustrative sample
+    exp_res = client.get("/reports/export/d00000000001.json")
+    assert exp_res.status_code == 200
+    exp_json = exp_res.get_json()
+    assert exp_json["demo_mode"] is True
+    assert exp_json["illustrative_sample"] is True
+    assert exp_json["scan"]["scan_id"] == "d00000000001"
+
+    # Switch back to Live Mode -> demo data does not leak into Live Mode
+    live_res = client.post("/mode", data={"mode": "live", "next": "/"}, follow_redirects=True)
+    assert live_res.status_code == 200
+    live_body = live_res.get_data(as_text=True)
+    assert "No assessments have been performed yet." in live_body
+    assert "d00000000001" not in live_body

@@ -9,7 +9,7 @@
 
 NEXSHIELD is a Python-powered network and web vulnerability assessment application designed to identify exposed services, inspect security configurations, correlate potential vulnerabilities, and generate actionable security reports within a single integrated Flask workspace.
 
-> **Project Status:** **Completed Integrated Flask Application (101 Passing Tests)**  
+> **Project Status:** **Completed Integrated Flask Application (102 Passing Tests)**
 > NEXSHIELD delivers bounded local/private-lab TCP scanning (`app/scanner/`), evidence-driven vulnerability intelligence (`app/analyzer/`), eight responsive UI screens, HTTP/CSRF security hardening, and SHA-256-hashed production/development dependency lockfiles.
 
 ---
@@ -185,6 +185,19 @@ The application starts on `http://127.0.0.1:5000` by default.
   - `GET /assessments/api/scans/<scan_id>/findings/<finding_id>` — Retrieves a single finding.
   - `GET /assessments/api/advisory-status` — Reports local advisory catalog coverage.
 
+### Live Mode & Demo Mode
+
+NEXSHIELD supports both **Live Mode** and **Demo Mode** via the `LIVE | DEMO` toggle in the interface (`POST /mode`):
+
+- **Unified Interface:** Both modes share the exact same application UI, Jinja2 templates, and CSS design system. Demo Mode does not use a separate frontend.
+- **Live Mode:** Runs the standard local/private network assessment workflow using in-memory scan and analysis storage.
+- **Demo Mode:** Displays two deterministic illustrative sample assessments clearly labelled with `DEMO DATA` and `[DEMO SAMPLE]` indicators. Demo findings are derived using the existing analysis engine; they are illustrative only and must not be represented as actual scans or verified real-world vulnerabilities.
+- **Read-Only Enforcement:** Demo Mode is strictly read-only. Mutating scanner and analysis POST operations are blocked with HTTP `403` and error code `DEMO_MODE_READ_ONLY`:
+  - `POST /assessments/api/validate-target`
+  - `POST /assessments/api/scans`
+  - `POST /assessments/api/scans/<scan_id>/analyze`
+- **Report & Export Identification:** Reports and JSON exports explicitly identify illustrative data using `demo_mode` and `illustrative_sample` flags.
+
 ### Scope & Known Limitations
 
 - **Private & Local Targets Only:** Public IP addresses and public hostnames are rejected; only `localhost`, loopback (`127.0.0.0/8`, `::1/128`), RFC 1918 private networks, and ULA (`fc00::/7`) are permitted.
@@ -203,4 +216,4 @@ The application starts on `http://127.0.0.1:5000` by default.
 ### Implementation & Verification Status
 
 - **Implemented:** Brand & design system, integrated Flask application factory, bounded TCP scanner, conservative vulnerability intelligence engine, all eight responsive UI screens, print/JSON report export, HTTP/CSP/CSRF web security hardening, and SHA-256-hashed production and development dependency lockfiles.
-- **Automated Test Suite:** `101` passing tests (`0` failed, `0` skipped) via `.\.venv\Scripts\pytest.exe -v`.
+- **Automated Test Suite:** `102` passing tests (`0` failed, `0` skipped) via `.\.venv\Scripts\pytest.exe -v`.
